@@ -1,368 +1,5 @@
-// // import React from 'react';
-// // import { Button } from '@/components/ui/button';
-// // import { Input } from '@/components/ui/input';
-// // import {
-// //   Select,
-// //   SelectContent,
-// //   SelectItem,
-// //   SelectTrigger,
-// //   SelectValue,
-// // } from '@/components/ui/select';
 
-// // export default function ReportFilter({ filters, setFilters, onApply, onReset, employees, supervisors }) {
-// //   const handleInputChange = (e) => {
-// //     const { name, value } = e.target;
-// //     setFilters({ ...filters, [name]: value });
-// //   };
-
-// //   const handleSelectChange = (key, value) => {
-// //     setFilters({ ...filters, [key]: value === 'all' ? '' : value });
-// //   };
-
-// //   const creatorOptions = [
-// //     { id: '', name: 'All' },
-// //     ...employees.filter((e) => e.role === 'MANAGER' || e.role === 'SUPERVISOR'),
-// //   ];
-
-// //   return (
-// //     <div className="flex gap-4">
-// //       <div className="flex flex-cols-1 md:flex-cols-4 gap-4">
-// //         {/* Created By */}
-// //         <div className="space-y-2">
-// //           <label htmlFor="createdBy" className="text-sm font-medium">
-// //             Created By
-// //           </label>
-// //           <Select
-// //             value={filters.createdBy || 'all'}
-// //             onValueChange={(val) => handleSelectChange('createdBy', val)}
-// //           >
-// //             <SelectTrigger id="createdBy">
-// //               <SelectValue placeholder="Select Creator" />
-// //             </SelectTrigger>
-// //             <SelectContent>
-// //               {creatorOptions.map((emp) => (
-// //                 <SelectItem key={emp.id || 'all'} value={emp.id || 'all'}>
-// //                   {emp.name}
-// //                 </SelectItem>
-// //               ))}
-// //             </SelectContent>
-// //           </Select>
-// //         </div>
-
-// //         {/* Assigned To (Conditional) */}
-// //         {filters.createdBy &&
-// //           employees.find((e) => e.id === Number(filters.createdBy))?.role === 'MANAGER' &&
-// //           supervisors.length > 0 && (
-// //             <div className="space-y-2">
-// //               <label htmlFor="assignedTo" className="text-sm font-medium">
-// //                 Assigned To
-// //               </label>
-// //               <Select
-// //                 value={filters.assignedTo || 'all'}
-// //                 onValueChange={(val) => handleSelectChange('assignedTo', val)}
-// //               >
-// //                 <SelectTrigger id="assignedTo">
-// //                   <SelectValue placeholder="Select Assignee" />
-// //                 </SelectTrigger>
-// //                 <SelectContent>
-// //                   <SelectItem value="all">All</SelectItem>
-// //                   {supervisors.map((emp) => (
-// //                     <SelectItem key={emp.id} value={String(emp.id)}>
-// //                       {emp.name}
-// //                     </SelectItem>
-// //                   ))}
-// //                 </SelectContent>
-// //               </Select>
-// //             </div>
-// //           )}
-
-// //         {/* Status */}
-// //         <div className="space-y-2">
-// //           <label htmlFor="status" className="text-sm font-medium">
-// //             Status
-// //           </label>
-// //           <Select
-// //             value={filters.status || 'all'}
-// //             onValueChange={(val) => handleSelectChange('status', val)}
-// //           >
-// //             <SelectTrigger id="status">
-// //               <SelectValue placeholder="Select Status" />
-// //             </SelectTrigger>
-// //             <SelectContent>
-// //               <SelectItem value="all">All</SelectItem>
-// //               <SelectItem value="approved">APPROVED</SelectItem>
-// //               <SelectItem value="rejected">REJECTED</SelectItem>
-// //               <SelectItem value="implemented">IMPLEMENTED</SelectItem>
-// //               <SelectItem value="submitted">SUBMITTED</SelectItem>
-// //             </SelectContent>
-// //           </Select>
-// //         </div>
-
-// //         {/* Task Type */}
-// //         <div className="space-y-2">
-// //           <label htmlFor="taskType" className="text-sm font-medium">
-// //             Task Type
-// //           </label>
-// //           <Select
-// //             value={filters.taskType || 'all'}
-// //             onValueChange={(val) => handleSelectChange('taskType', val)}
-// //           >
-// //             <SelectTrigger id="taskType">
-// //               <SelectValue placeholder="Select Task Type" />
-// //             </SelectTrigger>
-// //             <SelectContent>
-// //               <SelectItem value="all">All</SelectItem>
-// //               <SelectItem value="SCOUTING">SCOUTING</SelectItem>
-// //               <SelectItem value="FUEL">FUEL</SelectItem>
-// //               <SelectItem value="YIELD">YIELD</SelectItem>
-// //               <SelectItem value="SPRAYING">SPRAYING</SelectItem>
-// //               <SelectItem value="SOWING">SOWING</SelectItem>
-// //             </SelectContent>
-// //           </Select>
-// //         </div>
-
-// //         {/* Date Filters */}
-// //         <div className="space-y-2">
-// //           <label htmlFor="createdAfter" className="text-sm font-medium">
-// //             Created After
-// //           </label>
-// //           <Input
-// //             id="createdAfter"
-// //             name="createdAfter"
-// //             type="date"
-// //             value={filters.createdAfter || ''}
-// //             onChange={handleInputChange}
-// //             className="w-full"
-// //             title="Select the earliest creation date"
-// //           />
-// //         </div>
-
-// //         <div className="space-y-2">
-// //           <label htmlFor="createdBefore" className="text-sm font-medium">
-// //             Created Before
-// //           </label>
-// //           <Input
-// //             id="createdBefore"
-// //             name="createdBefore"
-// //             type="date"
-// //             value={filters.createdBefore || ''}
-// //             onChange={handleInputChange}
-// //             className="w-full"
-// //             title="Select the latest creation date"
-// //           />
-// //         </div>
-
-// //         <div className="space-y-2">
-// //           <label htmlFor="updatedAfter" className="text-sm font-medium">
-// //             Updated After
-// //           </label>
-// //           <Input
-// //             id="updatedAfter"
-// //             name="updatedAfter"
-// //             type="date"
-// //             value={filters.updatedAfter || ''}
-// //             onChange={handleInputChange}
-// //             className="w-full"
-// //             title="Select the earliest update date"
-// //           />
-// //         </div>
-
-// //         <div className="space-y-2">
-// //           <label htmlFor="updatedBefore" className="text-sm font-medium">
-// //             Updated Before
-// //           </label>
-// //           <Input
-// //             id="updatedBefore"
-// //             name="updatedBefore"
-// //             type="date"
-// //             value={filters.updatedBefore || ''}
-// //             onChange={handleInputChange}
-// //             className="w-full"
-// //             title="Select the latest update date"
-// //           />
-// //         </div>
-// //       </div>
-
-// //       {/* Action Buttons */}
-// //       <div className="flex justify-end space-y-2 gap-2">
-// //         <Button onClick={onReset} variant="outline">
-// //           Reset
-// //         </Button>
-// //         <Button onClick={onApply}>Apply Filter</Button>
-// //       </div>
-// //     </div>
-// //   );
-// // }
-
-// import React from 'react';
-// import { Button } from '@/components/ui/button';
-// import { Input } from '@/components/ui/input';
-// import {
-//   Select,
-//   SelectContent,
-//   SelectItem,
-//   SelectTrigger,
-//   SelectValue,
-// } from '@/components/ui/select';
-
-// export default function ReportFilter({
-//   filters,
-//   setFilters,
-//   onApply,
-//   onReset,
-//   employees,
-//   supervisors,
-// }) {
-//   const handleInputChange = (e) => {
-//     const { name, value } = e.target;
-//     setFilters({ ...filters, [name]: value });
-//   };
-
-//   const handleSelectChange = (key, value) => {
-//     setFilters({ ...filters, [key]: value === 'all' ? '' : value });
-//   };
-
-//   const creatorOptions = [
-//     { id: '', name: 'All' },
-//     ...employees.filter((e) => e.role === 'MANAGER' || e.role === 'SUPERVISOR'),
-//   ];
-
-//   return (
-//     <div className="space-y-4 w-full">
-//       {/* All Filters in one wrapping div */}
-//       <div className="flex flex-wrap gap-4">
-//         {/* Created By */}
-//         <div className="flex flex-col !min-w-[50px]">
-//           <label htmlFor="createdBy" className="text-sm font-medium">
-//             Created By
-//           </label>
-//           <Select
-//             value={filters.createdBy || 'all'}
-//             onValueChange={(val) => handleSelectChange('createdBy', val)}
-//           >
-//             <SelectTrigger id="createdBy" className="min-w-[100px]">
-//               <SelectValue placeholder="Select Creator" />
-//             </SelectTrigger>
-//             <SelectContent>
-//               {creatorOptions.map((emp) => (
-//                 <SelectItem key={emp.id || 'all'} value={emp.id || 'all'}>
-//                   {emp.name}
-//                 </SelectItem>
-//               ))}
-//             </SelectContent>
-//           </Select>
-//         </div>
-
-//         {/* Assigned To */}
-//         {filters.createdBy &&
-//           employees.find((e) => e.id === Number(filters.createdBy))?.role === 'MANAGER' &&
-//           supervisors.length > 0 && (
-//             <div className="flex flex-col min-w-[50px]">
-//               <label htmlFor="assignedTo" className="text-sm font-medium">
-//                 Assigned To
-//               </label>
-//               <Select
-//                 value={filters.assignedTo || 'all'}
-//                 onValueChange={(val) => handleSelectChange('assignedTo', val)}
-//               >
-//                 <SelectTrigger id="assignedTo" className="min-w-[100px]">
-//                   <SelectValue placeholder="Select Assignee" />
-//                 </SelectTrigger>
-//                 <SelectContent>
-//                   <SelectItem value="all">All</SelectItem>
-//                   {supervisors.map((emp) => (
-//                     <SelectItem key={emp.id} value={String(emp.id)}>
-//                       {emp.name}
-//                     </SelectItem>
-//                   ))}
-//                 </SelectContent>
-//               </Select>
-//             </div>
-//           )}
-
-//         {/* Status */}
-//         <div className="flex flex-col min-w-[100px]">
-//           <label htmlFor="status" className="text-sm font-medium">
-//             Status
-//           </label>
-//           <Select
-//             value={filters.status || 'all'}
-//             onValueChange={(val) => handleSelectChange('status', val)}
-//           >
-//             <SelectTrigger id="status" className="min-w-[100px]">
-//               <SelectValue placeholder="Select Status" />
-//             </SelectTrigger>
-//             <SelectContent>
-//               <SelectItem value="all">All</SelectItem>
-//               <SelectItem value="approved">APPROVED</SelectItem>
-//               <SelectItem value="rejected">REJECTED</SelectItem>
-//               <SelectItem value="implemented">IMPLEMENTED</SelectItem>
-//               <SelectItem value="submitted">SUBMITTED</SelectItem>
-//             </SelectContent>
-//           </Select>
-//         </div>
-
-//         {/* Task Type */}
-//         <div className="flex flex-col min-w-[50px]">
-//           <label htmlFor="taskType" className="text-sm font-medium">
-//             Task Type
-//           </label>
-//           <Select
-//             value={filters.taskType || 'all'}
-//             onValueChange={(val) => handleSelectChange('taskType', val)}
-//           >
-//             <SelectTrigger id="taskType" className="min-w-[100px]">
-//               <SelectValue placeholder="Select Task Type" />
-//             </SelectTrigger>
-//             <SelectContent>
-//               <SelectItem value="all">All</SelectItem>
-//               <SelectItem value="SCOUTING">SCOUTING</SelectItem>
-//               <SelectItem value="FUEL">FUEL</SelectItem>
-//               <SelectItem value="YIELD">YIELD</SelectItem>
-//               <SelectItem value="SPRAYING">SPRAYING</SelectItem>
-//               <SelectItem value="SOWING">SOWING</SelectItem>
-//             </SelectContent>
-//           </Select>
-//         </div>
-
-//         {/* Date Filters */}
-//         {[
-//           ['createdAfter', 'Created After'],
-//           ['createdBefore', 'Created Before'],
-//           ['updatedAfter', 'Updated After'],
-//           ['updatedBefore', 'Updated Before'],
-//         ].map(([name, label]) => (
-//           <div key={name} className="flex flex-col min-w-[50px]">
-//             <label htmlFor={name} className="text-sm font-medium">
-//               {label}
-//             </label>
-//             <Input
-//               id={name}
-//               name={name}
-//               type="date"
-//               value={filters[name] || ''}
-//               onChange={handleInputChange}
-//             />
-//           </div>
-//         ))}
-//       </div>
-
-//       {/* Action Buttons Row */}
-//       <div className="flex flex-col sm:flex-row justify-end gap-2 w-full">
-//         <Button onClick={onReset}  className="w-full sm:w-auto bg-orange-400 hover:bg-orange-600">
-//           Reset
-//         </Button>
-//         <Button onClick={onApply} className="w-full sm:w-auto">
-//           Apply Filter
-//         </Button>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
+// // reportFilter.jsx
 // import React from 'react';
 // import Select from 'react-select';
 // import { Button } from '@/components/ui/button';
@@ -387,7 +24,6 @@
 //     'noOfFruitSeen',
 //     'noOfFlowersSeen',
 //     'noOfFruitsDropped',
-    
 //   ],
 //   SPRAYING: [
 //     'cropName',
@@ -403,10 +39,7 @@
 //   SOWING: [
 //     'cropName',
 //     'row',
-    
-    
 //     'fieldArea',
-    
 //     'seedUnit',
 //     'seedVariety',
 //     'seedQuantity',
@@ -419,10 +52,8 @@
 //     'spacingBetweenPlants',
 //   ],
 //   YIELD: [
-    
 //     'cropName',
 //     'row',
-    
 //     'fieldArea',
 //     'yieldUnit',
 //     'harvestDate',
@@ -441,6 +72,14 @@
 //     'fuelDate',
 //   ],
 // };
+
+// // Hardcoded crop names (replace with API call if available)
+// const cropOptions = [
+//   { value: '', label: 'All' },
+//   { value: 'CUSTARD-APPLE', label: 'Custard Apple' },
+//   { value: 'WHEAT', label: 'Wheat' },
+//   { value: 'RICE', label: 'Rice' },
+// ];
 
 // // Helper function to format column headers
 // const formatColumnHeader = (key) => {
@@ -467,7 +106,7 @@
 //   const handleSelectChange = (key, value) => {
 //     const newFilters = { ...filters, [key]: value === 'all' ? '' : value };
 //     if (key === 'taskType') {
-//       newFilters.viewColumns = taskTypeColumns[value] || []; // Set all columns by default
+//       newFilters.viewColumns = taskTypeColumns[value] || [];
 //     }
 //     setFilters(newFilters);
 //   };
@@ -484,7 +123,6 @@
 //     ...employees.filter((e) => e.role === 'MANAGER' || e.role === 'SUPERVISOR'),
 //   ];
 
-//   // Get available columns for the selected task type
 //   const availableColumns = filters.taskType
 //     ? [{ value: 'all', label: 'All' }, ...taskTypeColumns[filters.taskType].map((key) => ({
 //         value: key,
@@ -584,6 +222,35 @@
 //             </SelectContent>
 //           </ShadcnSelect>
 //         </div>
+
+//         {/* Crop Name - hide when taskType is FUEL */}
+// {filters.taskType !== 'FUEL' && (
+//   <div className="flex flex-col min-w-[100px]">
+//     <label htmlFor="cropName" className="text-sm font-medium">
+//       Crop Name
+//     </label>
+//     <ShadcnSelect
+//       value={filters.cropName || 'all'}
+//       onValueChange={(val) => handleSelectChange('cropName', val)}
+//     >
+//       <SelectTrigger id="cropName" className="min-w-[100px]">
+//         <SelectValue placeholder="Select Crop" />
+//       </SelectTrigger>
+//       <SelectContent>
+//         {cropOptions.map((crop) => (
+//           <SelectItem key={crop.value || 'all'} value={crop.value || 'all'}>
+//             {crop.label}
+//           </SelectItem>
+//         ))}
+//       </SelectContent>
+//     </ShadcnSelect>
+//   </div>
+// )}
+
+
+
+
+
 //         {/* View Columns */}
 //         {filters.taskType && (
 //           <div className="flex flex-col min-w-[150px]">
@@ -669,7 +336,6 @@
 //           </div>
 //         ))}
 //       </div>
-//       {/* Action Buttons Row */}
 //       <div className="flex flex-col sm:flex-row justify-end gap-2 w-full">
 //         <Button onClick={onReset} className="w-full sm:w-auto bg-orange-400 hover:bg-orange-600">
 //           Reset
@@ -684,8 +350,9 @@
 
 
 
-// reportFilter.jsx
-import React from 'react';
+
+
+import React, { useMemo } from 'react';
 import Select from 'react-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -758,14 +425,6 @@ const taskTypeColumns = {
   ],
 };
 
-// Hardcoded crop names (replace with API call if available)
-const cropOptions = [
-  { value: '', label: 'All' },
-  { value: 'CUSTARD-APPLE', label: 'Custard Apple' },
-  { value: 'WHEAT', label: 'Wheat' },
-  { value: 'RICE', label: 'Rice' },
-];
-
 // Helper function to format column headers
 const formatColumnHeader = (key) => {
   return key
@@ -782,6 +441,8 @@ export default function ReportFilter({
   onReset,
   employees,
   supervisors,
+  valves,
+  vehicles,
 }) {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -792,6 +453,17 @@ export default function ReportFilter({
     const newFilters = { ...filters, [key]: value === 'all' ? '' : value };
     if (key === 'taskType') {
       newFilters.viewColumns = taskTypeColumns[value] || [];
+      // Reset valve/crop or vehicle fields when taskType changes
+      newFilters.valveName = '';
+      newFilters.cropName = '';
+      newFilters.vehicleName = '';
+      newFilters.vehicleNumber = '';
+    } else if (key === 'valveName') {
+      // Reset cropName when valveName changes
+      newFilters.cropName = '';
+    } else if (key === 'vehicleName') {
+      // Reset vehicleNumber when vehicleName changes
+      newFilters.vehicleNumber = '';
     }
     setFilters(newFilters);
   };
@@ -807,6 +479,126 @@ export default function ReportFilter({
     { id: '', name: 'All' },
     ...employees.filter((e) => e.role === 'MANAGER' || e.role === 'SUPERVISOR'),
   ];
+
+  // Valve options
+  const valveOptions = useMemo(() => [
+    { value: '', label: 'All' },
+    ...valves
+      .filter((item) => item.category === 'Valve')
+      .map((item) => ({
+        value: item.value,
+        label: item.value,
+        details: item.details,
+      })),
+  ], [valves]);
+
+  // Crop options based on selected valve
+  const cropOptions = useMemo(() => {
+    if (!filters.valveName || filters.taskType === 'FUEL') {
+      // If no valve selected or task is FUEL, return all crops across all valves
+      const cropSet = new Set();
+      valves
+        .filter((item) => item.category === 'Valve')
+        .forEach((item) => {
+          try {
+            const details = JSON.parse(item.details || '{}');
+            Object.keys(details).forEach((crop) => cropSet.add(crop));
+          } catch (e) {
+            console.error('Error parsing valve details:', e);
+          }
+        });
+      return [
+        { value: '', label: 'All' },
+        ...Array.from(cropSet).map((crop) => ({
+          value: crop,
+          label: crop,
+        })),
+      ];
+    }
+    // If valve is selected, return crops for that valve
+    const selectedValve = valves.find(
+      (item) => item.category === 'Valve' && item.value === filters.valveName
+    );
+    if (!selectedValve) return [{ value: '', label: 'All' }];
+    try {
+      const details = JSON.parse(selectedValve.details || '{}');
+      return [
+        { value: '', label: 'All' },
+        ...Object.keys(details).map((crop) => ({
+          value: crop,
+          label: crop,
+        })),
+      ];
+    } catch (e) {
+      console.error('Error parsing valve details:', e);
+      return [{ value: '', label: 'All' }];
+    }
+  }, [valves, filters.valveName, filters.taskType]);
+
+  // Vehicle options
+  const vehicleOptions = useMemo(() => {
+    // Handle empty or error response
+    if (!vehicles || typeof vehicles === 'string' || vehicles.length === 0) {
+      return [{ value: '', label: 'All' }];
+    }
+    return [
+      { value: '', label: 'All' },
+      ...vehicles
+        .filter((item) => item.category === 'Vehicle')
+        .map((item) => ({
+          value: item.value,
+          label: item.value,
+          details: item.details,
+        })),
+    ];
+  }, [vehicles]);
+
+  // Vehicle number options based on selected vehicle
+  const vehicleNumberOptions = useMemo(() => {
+    // Handle empty or error response
+    if (!vehicles || typeof vehicles === 'string' || vehicles.length === 0) {
+      return [{ value: '', label: 'All' }];
+    }
+    if (!filters.vehicleName) {
+      // If no vehicle selected, return all vehicle numbers across all vehicles
+      const numberSet = new Set();
+      vehicles
+        .filter((item) => item.category === 'Vehicle')
+        .forEach((item) => {
+          try {
+            const details = JSON.parse(item.details || '{}');
+            Object.keys(details).forEach((number) => numberSet.add(number));
+          } catch (e) {
+            console.error('Error parsing vehicle details:', e);
+          }
+        });
+      return [
+        { value: '', label: 'All' },
+        ...Array.from(numberSet).map((number) => ({
+          value: number,
+          label: number,
+        })),
+      ];
+    }
+    // If vehicle is selected, return its vehicle numbers
+    const selectedVehicle = vehicles.find(
+      (item) => item.category === 'Vehicle' && item.value === filters.vehicleName
+    );
+    if (!selectedVehicle) return [{ value: '', label: 'All' }];
+    try {
+      const details = JSON.parse(selectedVehicle.details || '{}');
+      return [
+        { value: '', label: 'All' },
+        ...Object.keys(details).map((number) => ({
+          value: number,
+          label: number,
+        })),
+      ];
+    } catch (e) {
+      console.error('Error parsing vehicle details:', e);
+      return [{ value: '', label: 'All' }];
+    }
+  }, [vehicles, filters.vehicleName]);
 
   const availableColumns = filters.taskType
     ? [{ value: 'all', label: 'All' }, ...taskTypeColumns[filters.taskType].map((key) => ({
@@ -907,35 +699,102 @@ export default function ReportFilter({
             </SelectContent>
           </ShadcnSelect>
         </div>
-
-        {/* Crop Name - hide when taskType is FUEL */}
-{filters.taskType !== 'FUEL' && (
-  <div className="flex flex-col min-w-[100px]">
-    <label htmlFor="cropName" className="text-sm font-medium">
-      Crop Name
-    </label>
-    <ShadcnSelect
-      value={filters.cropName || 'all'}
-      onValueChange={(val) => handleSelectChange('cropName', val)}
-    >
-      <SelectTrigger id="cropName" className="min-w-[100px]">
-        <SelectValue placeholder="Select Crop" />
-      </SelectTrigger>
-      <SelectContent>
-        {cropOptions.map((crop) => (
-          <SelectItem key={crop.value || 'all'} value={crop.value || 'all'}>
-            {crop.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </ShadcnSelect>
-  </div>
-)}
-
-
-
-
-
+        {/* Conditional Dropdowns */}
+        {filters.taskType && (
+          <>
+            {filters.taskType !== 'FUEL' ? (
+              <>
+                {/* Valve Name */}
+                <div className="flex flex-col min-w-[100px]">
+                  <label htmlFor="valveName" className="text-sm font-medium">
+                    Valve Name
+                  </label>
+                  <ShadcnSelect
+                    value={filters.valveName || 'all'}
+                    onValueChange={(val) => handleSelectChange('valveName', val)}
+                  >
+                    <SelectTrigger id="valveName" className="min-w-[100px]">
+                      <SelectValue placeholder="Select Valve" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {valveOptions.map((valve) => (
+                        <SelectItem key={valve.value || 'all'} value={valve.value || 'all'}>
+                          {valve.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </ShadcnSelect>
+                </div>
+                {/* Crop Name */}
+                <div className="flex flex-col min-w-[100px]">
+                  <label htmlFor="cropName" className="text-sm font-medium">
+                    Crop Name
+                  </label>
+                  <ShadcnSelect
+                    value={filters.cropName || 'all'}
+                    onValueChange={(val) => handleSelectChange('cropName', val)}
+                  >
+                    <SelectTrigger id="cropName" className="min-w-[100px]">
+                      <SelectValue placeholder="Select Crop" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {cropOptions.map((crop) => (
+                        <SelectItem key={crop.value || 'all'} value={crop.value || 'all'}>
+                          {crop.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </ShadcnSelect>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Vehicle Name */}
+                <div className="flex flex-col min-w-[100px]">
+                  <label htmlFor="vehicleName" className="text-sm font-medium">
+                    Vehicle Name
+                  </label>
+                  <ShadcnSelect
+                    value={filters.vehicleName || 'all'}
+                    onValueChange={(val) => handleSelectChange('vehicleName', val)}
+                  >
+                    <SelectTrigger id="vehicleName" className="min-w-[100px]">
+                      <SelectValue placeholder="Select Vehicle" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {vehicleOptions.map((vehicle) => (
+                        <SelectItem key={vehicle.value || 'all'} value={vehicle.value || 'all'}>
+                          {vehicle.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </ShadcnSelect>
+                </div>
+                {/* Vehicle Number */}
+                <div className="flex flex-col min-w-[100px]">
+                  <label htmlFor="vehicleNumber" className="text-sm font-medium">
+                    Vehicle Number
+                  </label>
+                  <ShadcnSelect
+                    value={filters.vehicleNumber || 'all'}
+                    onValueChange={(val) => handleSelectChange('vehicleNumber', val)}
+                  >
+                    <SelectTrigger id="vehicleNumber" className="min-w-[100px]">
+                      <SelectValue placeholder="Select Vehicle Number" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {vehicleNumberOptions.map((number) => (
+                        <SelectItem key={number.value || 'all'} value={number.value || 'all'}>
+                          {number.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </ShadcnSelect>
+                </div>
+              </>
+            )}
+          </>
+        )}
         {/* View Columns */}
         {filters.taskType && (
           <div className="flex flex-col min-w-[150px]">
