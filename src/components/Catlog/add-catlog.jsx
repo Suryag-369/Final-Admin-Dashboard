@@ -266,6 +266,7 @@ const handleClose = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="New">— New —</SelectItem>
+                <SelectItem value="Vehicle">Vehicle</SelectItem>
                 {categories.map((cat) => (
                   <SelectItem key={cat} value={cat}>{cat}</SelectItem>
                 ))}
