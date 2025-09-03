@@ -18,23 +18,53 @@ export default function ViewTask({ task, open, onClose }) {
   let details = {};
   let implementations = [];
 
-  try {
-    images = task.imagesJson ? JSON.parse(task.imagesJson) : [];
-  } catch (e) {
-    console.error('Failed to parse imagesJson:', e);
-  }
+  // try {
+  //   images = task.imagesJson ? JSON.parse(task.imagesJson) : [];
+  // } catch (e) {
+  //   console.error('Failed to parse imagesJson:', e);
+  // }
+
+  // try {
+  //   details = task.detailsJson ? JSON.parse(task.detailsJson) : {};
+  // } catch (e) {
+  //   console.error('Failed to parse detailsJson:', e);
+  // }
+
+  // try {
+  //   implementations = task.implementationJson ? JSON.parse(task.implementationJson) : [];
+  // } catch (e) {
+  //   console.error('Failed to parse implementationJson:', e);
+  // }
 
   try {
-    details = task.detailsJson ? JSON.parse(task.detailsJson) : {};
-  } catch (e) {
-    console.error('Failed to parse detailsJson:', e);
-  }
+  images =
+    task.imagesJson && task.imagesJson !== "null"
+      ? JSON.parse(task.imagesJson)
+      : [];
+} catch (e) {
+  console.error("Failed to parse imagesJson:", e);
+  images = [];
+}
 
-  try {
-    implementations = task.implementationJson ? JSON.parse(task.implementationJson) : [];
-  } catch (e) {
-    console.error('Failed to parse implementationJson:', e);
-  }
+try {
+  details =
+    task.detailsJson && task.detailsJson !== "null"
+      ? JSON.parse(task.detailsJson)
+      : {};
+} catch (e) {
+  console.error("Failed to parse detailsJson:", e);
+  details = {};
+}
+
+try {
+  implementations =
+    task.implementationJson && task.implementationJson !== "null"
+      ? JSON.parse(task.implementationJson)
+      : [];
+} catch (e) {
+  console.error("Failed to parse implementationJson:", e);
+  implementations = [];
+}
 
   const formatDate = (timestamp) => {
     const date = new Date(timestamp);
