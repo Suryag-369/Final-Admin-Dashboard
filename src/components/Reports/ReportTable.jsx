@@ -185,10 +185,17 @@ export default function ReportTable({ filters, shouldFetch, setShouldFetch, setT
         </CardContent>
       </Card>
       <ViewTask
-        task={selectedTask}
-        open={dialogOpen}
-        onClose={() => setSelectedTask(null)}
-      />
+  task={selectedTask}
+  open={dialogOpen}
+  onClose={() => {
+    setDialogOpen(false);
+    setSelectedTask(null);
+  }}
+  onStatusUpdate={(updatedTask) => {
+    // Refresh the tasks list to show updated status
+    fetchTasks();
+  }}
+/>
     </>
   );
 }
