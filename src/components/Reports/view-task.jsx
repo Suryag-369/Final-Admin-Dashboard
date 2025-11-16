@@ -184,7 +184,7 @@ export default function ViewTask({ task, open, onClose, onStatusUpdate }) {
                 {images.length > 1 && (
                   <div className="p-4">
                     <div className="grid grid-cols-4 lg:grid-cols-6 gap-2">
-                      {images.slice(1).map((url, idx) => (
+                      {images.slice(0).map((url, idx) => (
                         <img
                           key={idx}
                           src={url}
