@@ -1,5 +1,3 @@
-
-// reportTable.jsx
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { format } from 'date-fns';
@@ -13,7 +11,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import ViewTask from './view-task';
 
 // Helper function to format column headers
 const formatColumnHeader = (key) => {
@@ -24,12 +21,10 @@ const formatColumnHeader = (key) => {
     .trim();
 };
 
-export default function ReportTable({ filters, shouldFetch, setShouldFetch, setTotalCount, setTasks }) {
-  const [tasks, setLocalTasks] = useState([]);
+// NEW: Accept onTaskClick prop
+export default function ReportTable({ filters, shouldFetch, setShouldFetch, setTotalCount, setTasks, tasks, onTaskClick }) {
   const [loading, setLoading] = useState(false);
   const [expandedRows, setExpandedRows] = useState({});
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedTask, setSelectedTask] = useState(null);
   const accessToken = localStorage.getItem('accessToken');
   const BASE_URL = import.meta.env.VITE_REST_API_BASE_URL;
 
@@ -47,10 +42,10 @@ export default function ReportTable({ filters, shouldFetch, setShouldFetch, setT
         createdBefore: filters.createdBefore || undefined,
         updatedAfter: filters.updatedAfter || undefined,
         updatedBefore: filters.updatedBefore || undefined,
-        valveName: filters.valveName || undefined, // Add valveName
-        cropName: filters.cropName || undefined, // Add cropName
-        vehicleName: filters.vehicleName || undefined, // Add vehicleName
-        vehicleNumber: filters.vehicleNumber || undefined, // Add vehicleNumber
+        valveName: filters.valveName || undefined,
+        cropName: filters.cropName || undefined,
+        vehicleName: filters.vehicleName || undefined,
+        vehicleNumber: filters.vehicleNumber || undefined,
       };
       if (filters.createdBy) {
         payload.createdBy = Number(filters.createdBy);
@@ -65,7 +60,6 @@ export default function ReportTable({ filters, shouldFetch, setShouldFetch, setT
         },
       });
       const fetchedTasks = response.data.tasks || [];
-      setLocalTasks(fetchedTasks);
       setTasks(fetchedTasks);
       setTotalCount(response.data.totalCount || 0);
     } catch (error) {
@@ -83,17 +77,15 @@ export default function ReportTable({ filters, shouldFetch, setShouldFetch, setT
   }, [shouldFetch]);
 
   const toggleExpand = (id) => {
-    console.log(`Toggling description for task ID: ${id}`);
     setExpandedRows((prev) => ({
       ...prev,
       [id]: !prev[id],
     }));
   };
 
-  const handleViewTask = (task) => {
-    console.log(`View Task clicked for ID: ${task.id}`);
-    setSelectedTask(task);
-    setDialogOpen(true);
+  // NEW: Pass task index instead of task object
+  const handleViewTask = (task, index) => {
+    onTaskClick(index);
   };
 
   // Determine columns to display
@@ -102,101 +94,87 @@ export default function ReportTable({ filters, shouldFetch, setShouldFetch, setT
     : filters.viewColumns;
 
   return (
-    <>
-      <Card>
-        <CardContent className="overflow-x-auto p-4">
-          {loading ? (
-            <p className="text-center text-sm">Loading...</p>
-          ) : (
-            <Table>
-              <TableHeader>
+    <Card>
+      <CardContent className="overflow-x-auto p-4">
+        {loading ? (
+          <p className="text-center text-sm">Loading...</p>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>View</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Description</TableHead>
+                <TableHead>Status</TableHead>
+                {dynamicColumns.map((col) => (
+                  <TableHead key={col}>{formatColumnHeader(col)}</TableHead>
+                ))}
+                <TableHead>Created By</TableHead>
+                <TableHead>Assigned To</TableHead>
+                <TableHead>Created At</TableHead>
+                <TableHead>Updated At</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {tasks.length === 0 ? (
                 <TableRow>
-                  <TableHead>View</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Description</TableHead>
-                  <TableHead>Status</TableHead>
-                  {dynamicColumns.map((col) => (
-                    <TableHead key={col}>{formatColumnHeader(col)}</TableHead>
-                  ))}
-                  <TableHead>Created By</TableHead>
-                  <TableHead>Assigned To</TableHead>
-                  <TableHead>Created At</TableHead>
-                  <TableHead>Updated At</TableHead>
+                  <TableCell colSpan={9 + dynamicColumns.length} className="text-center">
+                    No tasks found.
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {tasks.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={9 + dynamicColumns.length} className="text-center">
-                      No tasks found.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  tasks.map((task) => {
-                    const isExpanded = expandedRows[task.id];
-                    const shouldTruncate = task.description.length > 100;
-                    let details = {};
-                    try {
-                      details = JSON.parse(task.detailsJson || '{}');
-                    } catch (e) {
-                      console.error('Error parsing detailsJson:', e);
-                    }
-                    return (
-                      <TableRow key={task.id}>
-                        <TableCell>
+              ) : (
+                tasks.map((task, index) => {
+                  const isExpanded = expandedRows[task.id];
+                  const shouldTruncate = task.description.length > 100;
+                  let details = {};
+                  try {
+                    details = JSON.parse(task.detailsJson || '{}');
+                  } catch (e) {
+                    console.error('Error parsing detailsJson:', e);
+                  }
+                  return (
+                    <TableRow key={task.id}>
+                      <TableCell>
+                        <button
+                          onClick={() => handleViewTask(task, index)}
+                          className="inline-flex items-center gap-1 text-blue-400 hover:text-green-800 text-sm font-medium"
+                          title="View Task Details"
+                        >
+                          <Search className="w-4 h-4" />
+                          View
+                        </button>
+                      </TableCell>
+                      <TableCell>{task.taskType}</TableCell>
+                      <TableCell>
+                        {shouldTruncate && !isExpanded
+                          ? `${task.description.slice(0, 100)}...`
+                          : task.description}
+                        {shouldTruncate && (
                           <button
-                            onClick={() => handleViewTask(task)}
-                            className="inline-flex items-center gap-1 text-blue-400 hover:text-green-800 text-sm font-medium"
-                            title="View Task Details"
+                            onClick={() => toggleExpand(task.id)}
+                            className="text-blue-500 ml-2 text-sm"
                           >
-                            <Search className="w-4 h-4" />
-                            View
+                            {isExpanded ? 'View Less' : 'More'}
                           </button>
-                        </TableCell>
-                        <TableCell>{task.taskType}</TableCell>
-                        <TableCell>
-                          {shouldTruncate && !isExpanded
-                            ? `${task.description.slice(0, 100)}...`
-                            : task.description}
-                          {shouldTruncate && (
-                            <button
-                              onClick={() => toggleExpand(task.id)}
-                              className="text-blue-500 ml-2 text-sm"
-                            >
-                              {isExpanded ? 'View Less' : 'More'}
-                            </button>
-                          )}
-                        </TableCell>
-                        <TableCell>{task.status}</TableCell>
-                        {dynamicColumns.map((col) => (
-                          <TableCell key={col}>{details[col] || ''}</TableCell>
-                        ))}
-                        <TableCell>{task.createdBy}</TableCell>
-                        <TableCell>{task.assignedTo || ''}</TableCell>
-                        <TableCell>{format(new Date(task.createdAt), 'yyyy-MM-dd')}</TableCell>
-                        <TableCell>{format(new Date(task.updatedAt), 'yyyy-MM-dd')}</TableCell>
-                      </TableRow>
-                    );
-                  })
-                )}
-              </TableBody>
-            </Table>
-          )}
-        </CardContent>
-      </Card>
-      <ViewTask
-  task={selectedTask}
-  open={dialogOpen}
-  onClose={() => {
-    setDialogOpen(false);
-    setSelectedTask(null);
-  }}
-  onStatusUpdate={(updatedTask) => {
-    // Refresh the tasks list to show updated status
-    fetchTasks();
-  }}
-/>
-    </>
+                        )}
+                      </TableCell>
+                      <TableCell>{task.status}</TableCell>
+                      {dynamicColumns.map((col) => (
+                        <TableCell key={col}>{details[col] || ''}</TableCell>
+                      ))}
+                      <TableCell>{task.createdBy}</TableCell>
+                      <TableCell>{task.assignedTo || ''}</TableCell>
+                      <TableCell>{format(new Date(task.createdAt), 'yyyy-MM-dd')}</TableCell>
+                      <TableCell>{format(new Date(task.updatedAt), 'yyyy-MM-dd')}</TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
